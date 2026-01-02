@@ -1,5 +1,8 @@
 // Configuration
-const API_BASE_URL = 'http://localhost:3000/api';
+// Auto-detect API URL based on environment
+const API_BASE_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    ? 'http://localhost:3000/api'
+    : (window.RAILWAY_API_URL || 'https://swedish-stock-screener-production.up.railway.app/api');
 
 let currentStocks = [];
 let allStocks = [];
